@@ -24,13 +24,13 @@ export default function HomePage() {
               <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.8, maxWidth: 620, margin: "1rem 0 1.5rem" }}>
                 QPay, SocialPay, банк шилжүүлгийн туршилт, баримт үүсгэх, PDF татах, QR код, мөн админ/хүлээн авах самбар бүгд mock repository дээр ажиллана.
               </p>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div className="hero-actions" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <Link className="primary" href="/reserve">Захиалгаа эхлүүлэх <ArrowRight size={16} /></Link>
                 <Link className="secondary" href="/admin">Админ самбар нээх</Link>
               </div>
             </div>
             <div className="glass" style={{ borderRadius: 24, padding: 18, background: "rgba(255,255,255,0.04)" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+              <div className="stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
                 <Stat label="Батлагдсан" value="128" />
                 <Stat label="Өнөөдөр" value="36" />
                 <Stat label="Орлого" value="₮4.8M" />
@@ -42,7 +42,7 @@ export default function HomePage() {
       </section>
 
       <section className="container" style={{ paddingBottom: "3rem" }}>
-        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+        <div className="grid feature-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
@@ -55,6 +55,27 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      <style>{`
+        @media (max-width: 800px) {
+          .hero-actions {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .hero-actions > a {
+            width: 100%;
+          }
+
+          .stats-grid {
+            grid-template-columns: 1fr !important;
+          }
+
+          .feature-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </Shell>
   );
 }

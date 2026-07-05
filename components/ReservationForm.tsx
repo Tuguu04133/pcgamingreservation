@@ -58,14 +58,14 @@ export function ReservationForm() {
       }}
       style={{ borderRadius: 24, padding: 20, display: "grid", gap: 16 }}
     >
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+      <div className="grid form-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
         <input name="customerName" placeholder="Хэрэглэгчийн нэр" className="field" />
         <input name="phone" placeholder="Утасны дугаар" className="field" />
         <input name="email" placeholder="Имэйл" className="field" />
         <input name="branch" defaultValue="Төв салбар" className="field" />
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+      <div className="grid form-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
         <input name="startsAt" type="datetime-local" className="field" />
         <input name="endsAt" type="datetime-local" className="field" />
         <select name="paymentMethod" className="field" defaultValue="qpay">
@@ -92,7 +92,7 @@ export function ReservationForm() {
           <strong>Суудлын сонголт</strong>
           <span style={{ color: "var(--muted)" }}>Сонгосон: {seatIds.join(", ")}</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(70px, 1fr))", gap: 10 }}>
+        <div className="seat-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(70px, 1fr))", gap: 10 }}>
           {["A-01", "A-02", "A-03", "B-01", "B-02", "C-01"].map((seat) => {
             const active = seatIds.includes(seat);
             return (
@@ -118,6 +118,18 @@ export function ReservationForm() {
         {pending ? "Баталгаажуулж байна..." : `Захиалах · ${getPaymentLabel(("qpay" as const))}`}
       </button>
       {message && <p style={{ color: "var(--muted)", margin: 0 }}>{message}</p>}
+
+      <style>{`
+        @media (max-width: 700px) {
+          .form-grid {
+            grid-template-columns: 1fr !important;
+          }
+
+          .seat-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+        }
+      `}</style>
     </form>
   );
 }
